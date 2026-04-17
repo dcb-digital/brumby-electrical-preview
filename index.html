@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Brumby Electrical — Licensed electricians serving Ipswich & Brisbane. Switchboard upgrades, Queenslander extensions & renovations. Get a free quote today." />
+  <meta name="keywords" content="electrician Ipswich, electrician Brisbane, switchboard upgrade, Queenslander renovation, Queenslander extension, licensed electrician Queensland" />
+  <title>Brumby Electrical | Licensed Electricians — Ipswich & Brisbane</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS
+    ========================================================= */
+    :root {
+      --navy:        #0F1F3D;
+      --navy-light:  #1E2F50;
+      --navy-mid:    #162441;
+      --orange:      #F47B20;
+      --orange-dark: #D96A10;
+      --orange-light:#FEF0E6;
+      --white:       #FFFFFF;
+      --off-white:   #F8F9FC;
+      --gray-100:    #F1F5F9;
+      --gray-200:    #E2E8F0;
+      --gray-400:    #94A3B8;
+      --gray-600:    #475569;
+      --gray-800:    #1E293B;
+      --text:        #0F172A;
+      --radius-sm:   6px;
+      --radius-md:   12px;
+      --radius-lg:   20px;
+      --shadow-sm:   0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+      --shadow-md:   0 4px 16px rgba(0,0,0,0.10);
+      --shadow-lg:   0 10px 40px rgba(0,0,0,0.14);
+      --transition:  0.25s ease;
+      --max-w:       1200px;
+    }
+
+    /* =========================================================
+       RESET & BASE
+    ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================================
+       BUTTONS
+    ========================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+      border-color: var(--orange);
+    }
+    .btn-primary:hover {
+      background: var(--orange-dark);
+      border-color: var(--orange-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(244,123,32,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.6);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--white);
+    }
+    .btn-dark {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+    .btn-dark:hover {
+      background: var(--navy-light);
+      transform: translateY(-1px);
+    }
+    .btn-lg {
+      padding: 18px 36px;
+      font-size: 17px;
+    }
+
+    /* =========================================================
+       SECTION LABELS
+    ========================================================= */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange-light);
+      color: var(--orange-dark);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .section-label i { font-size: 11px; }
+
+    h2.section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 17px;
+      color: var(--gray-600);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+    .section-header { margin-bottom: 56px; }
+    .section-header.centered { text-align: center; }
+    .section-header.centered .section-subtitle { margin: 0 auto; }
+
+    /* =========================================================
+       NAVIGATION
+    ========================================================= */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: transparent;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    .nav.scrolled {
+      background: var(--navy);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    /* Logo */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      background: var(--orange);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-mark svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: white;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .logo-text { color: var(--white); }
+    .logo-text .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: block;
+      line-height: 1.1;
+    }
+    .logo-text .brand-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Nav links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--orange); }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-phone {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-phone i { color: var(--orange); }
+    .nav-phone:hover { color: var(--orange); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: white;
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: var(--navy);
+      padding: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      z-index: 999;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: rgba(255,255,255,0.85);
+      font-size: 16px;
+      font-weight: 500;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .mobile-menu .mobile-cta { margin-top: 8px; }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--navy);
+    }
+
+    /* Background pattern */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(244,123,32,0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 80% at 10% 80%, rgba(15,31,61,0.9) 0%, transparent 70%),
+        linear-gradient(135deg, #0F1F3D 0%, #162441 40%, #1a2d55 100%);
+    }
+
+    /* Grid overlay */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Decorative bolt shapes */
+    .hero-deco {
+      position: absolute;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 600px;
+      height: 600px;
+      opacity: 0.06;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding: 120px 0 80px;
+      width: 100%;
+    }
+
+    .hero-text {}
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(244,123,32,0.2);
+      border: 1px solid rgba(244,123,32,0.4);
+      color: #FFB07A;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .hero-badge i { color: var(--orange); }
+
+    .hero-title {
+      font-size: clamp(36px, 5.5vw, 68px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+    .hero-title .highlight {
+      color: var(--orange);
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-stat .num {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+    .hero-stat .num span { color: var(--orange); }
+    .hero-stat .label {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+
+    /* Hero visual side */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-card-main {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card-main::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange), #FFB07A);
+    }
+
+    .hero-card-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(244,123,32,0.2);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .hero-card-icon i { color: var(--orange); font-size: 24px; }
+
+    .hero-card-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .hero-card-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+    }
+
+    .hero-card-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .hero-card-sm {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      transition: all var(--transition);
+    }
+    .hero-card-sm:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(244,123,32,0.3);
+    }
+    .hero-card-sm i {
+      color: var(--orange);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .hero-card-sm .sm-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+    .hero-card-sm .sm-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* =========================================================
+       TRUST BAR
+    ========================================================= */
+    .trust-bar {
+      background: var(--orange);
+      padding: 16px 0;
+    }
+    .trust-bar-inner {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .trust-item i { font-size: 16px; }
+
+    /* =========================================================
+       SERVICES
+    ========================================================= */
+    .services { padding: 100px 0; background: var(--off-white); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      border: 1px solid var(--gray-200);
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--orange-dark));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(244,123,32,0.2);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--orange-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .service-icon i {
+      font-size: 28px;
+      color: var(--orange);
+    }
+
+    .service-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .service-card p {
+      color: var(--gray-600);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .service-features {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .service-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--gray-600);
+    }
+    .service-feature i {
+      color: var(--orange);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .service-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 14px;
+      margin-top: 20px;
+      transition: gap var(--transition);
+    }
+    .service-link:hover { gap: 10px; }
+
+    /* =========================================================
+       WHY CHOOSE US
+    ========================================================= */
+    .why { padding: 100px 0; background: var(--white); }
+    .why-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .why-visual {
+      position: relative;
+    }
+    .why-img-wrap {
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .why-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(244,123,32,0.25), transparent 60%);
+    }
+    .why-badge-float {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--orange);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .why-badge-float .big-num {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1;
+      display: block;
+    }
+    .why-badge-float .big-label {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    .why-horse-icon {
+      text-align: center;
+      padding: 20px 0;
+      position: relative;
+    }
+    .why-horse-icon i {
+      font-size: 120px;
+      color: rgba(255,255,255,0.08);
+    }
+    .why-horse-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .why-horse-overlay i {
+      font-size: 48px;
+      color: var(--orange);
+    }
+    .why-horse-overlay span {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .why-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 8px;
+      position: relative;
+    }
+    .why-feat {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .why-feat i { color: var(--orange); font-size: 18px; }
+    .why-feat span {
+      color: rgba(255,255,255,0.85);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .why-content {}
+    .why-content .section-subtitle {
+      margin-bottom: 40px;
+    }
+    .why-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .why-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .why-item-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--orange-light);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .why-item-icon i { color: var(--orange); font-size: 20px; }
+    .why-item-text h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .why-item-text p {
+      font-size: 14px;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       SERVICE AREAS
+    ========================================================= */
+    .areas {
+      padding: 100px 0;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    .areas::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(244,123,32,0.12), transparent 60%),
+        radial-gradient(ellipse 40% 60% at 10% 20%, rgba(244,123,32,0.06), transparent 50%);
+    }
+    .areas .container { position: relative; z-index: 1; }
+    .areas .section-label {
+      background: rgba(244,123,32,0.2);
+      color: #FFB07A;
+    }
+    .areas .section-title { color: var(--white); }
+    .areas .section-subtitle { color: rgba(255,255,255,0.65); }
+
+    .areas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .area-card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      transition: all var(--transition);
+    }
+    .area-card:hover {
+      background: rgba(255,255,255,0.09);
+      border-color: rgba(244,123,32,0.3);
+      transform: translateY(-3px);
+    }
+    .area-card.featured {
+      border-color: rgba(244,123,32,0.4);
+      background: rgba(244,123,32,0.08);
+    }
+    .area-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .area-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(244,123,32,0.2);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .area-icon i { color: var(--orange); font-size: 24px; }
+    .area-badge {
+      background: var(--orange);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+    .area-card h3 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .area-card > p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .area-suburbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .suburb-tag {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.75);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 100px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* =========================================================
+       TESTIMONIALS
+    ========================================================= */
+    .testimonials { padding: 100px 0; background: var(--off-white); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      transition: all var(--transition);
+    }
+    .testimonial-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+    .stars i { color: #F59E0B; font-size: 15px; }
+
+    .testimonial-text {
+      font-size: 15px;
+      color: var(--gray-600);
+      line-height: 1.75;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .author-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .author-location {
+      font-size: 13px;
+      color: var(--gray-400);
+    }
+
+    /* =========================================================
+       FAQ
+    ========================================================= */
+    .faq { padding: 100px 0; background: var(--white); }
+    .faq-inner {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 24px 28px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      transition: background var(--transition);
+    }
+    .faq-question:hover { background: var(--off-white); }
+    .faq-question.open { background: var(--off-white); color: var(--orange); }
+    .faq-question i { transition: transform var(--transition); flex-shrink: 0; }
+    .faq-question.open i { transform: rotate(45deg); }
+    .faq-answer {
+      padding: 0 28px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+      color: var(--gray-600);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .faq-answer.open {
+      max-height: 300px;
+      padding: 0 28px 24px;
+    }
+
+    /* =========================================================
+       CTA BANNER
+    ========================================================= */
+    .cta-banner {
+      padding: 100px 0;
+      background: var(--orange);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 80% 50%, rgba(255,255,255,0.15), transparent 50%),
+        radial-gradient(ellipse at 20% 50%, rgba(0,0,0,0.1), transparent 50%);
+    }
+    .cta-banner .container {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .cta-banner h2 {
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .cta-banner p {
+      font-size: 18px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 40px;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-white {
+      background: var(--white);
+      color: var(--orange);
+      border-color: var(--white);
+    }
+    .btn-white:hover {
+      background: rgba(255,255,255,0.92);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .btn-ghost-white {
+      background: transparent;
+      color: var(--white);
+      border-color: rgba(255,255,255,0.6);
+    }
+    .btn-ghost-white:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--white);
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    .footer {
+      background: var(--gray-800);
+      padding: 80px 0 0;
+      color: rgba(255,255,255,0.7);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand .logo-text .brand-sub { color: rgba(255,255,255,0.45); }
+    .footer-brand > p {
+      font-size: 14px;
+      line-height: 1.7;
+      margin-top: 16px;
+      margin-bottom: 24px;
+      max-width: 280px;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 10px;
+    }
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      background: rgba(255,255,255,0.08);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 15px;
+      transition: all var(--transition);
+    }
+    .social-btn:hover {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: var(--orange); }
+
+    .footer-contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .footer-contact-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .footer-contact-item i {
+      color: var(--orange);
+      font-size: 14px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .footer-contact-item span {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.5;
+    }
+
+    .footer-bottom {
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+    }
+    .footer-bottom p a {
+      color: rgba(255,255,255,0.5);
+      transition: color var(--transition);
+    }
+    .footer-bottom p a:hover { color: var(--orange); }
+    .footer-license {
+      background: rgba(255,255,255,0.05);
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.04em;
+    }
+
+    /* =========================================================
+       SCROLL ANIMATIONS
+    ========================================================= */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up-delay-1 { transition-delay: 0.1s; }
+    .fade-up-delay-2 { transition-delay: 0.2s; }
+    .fade-up-delay-3 { transition-delay: 0.3s; }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; gap: 48px; padding: 120px 0 60px; }
+      .hero-visual { display: none; }
+      .why-inner { grid-template-columns: 1fr; gap: 48px; }
+      .why-visual { order: -1; }
+      .services-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .faq-inner { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-phone { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .services-grid { grid-template-columns: 1fr; }
+      .areas-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .trust-bar-inner { gap: 20px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .cta-actions { flex-direction: column; align-items: center; }
+      .hero-actions { flex-direction: column; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-card-row { grid-template-columns: 1fr; }
+      .hero-stats { flex-direction: column; gap: 16px; }
+      .why-features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       NAVIGATION
+  ========================================================= -->
+  <nav class="nav" id="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="logo">
+          <div class="logo-mark">
+            <!-- Lightning bolt SVG -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z" stroke="white" stroke-width="2" stroke-linejoin="round" fill="rgba(255,255,255,0.15)"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="brand-name">Brumby Electrical</span>
+            <span class="brand-sub">Licensed &amp; Insured</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why-us">Why Us</a></li>
+          <li><a href="#areas">Service Areas</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+
+        <div class="nav-cta">
+          <a href="tel:0400000000" class="nav-phone">
+            <i class="fas fa-phone"></i>
+            <span>0400 000 000</span>
+          </a>
+          <a href="#contact" class="btn btn-primary">Get a Quote</a>
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Services</a>
+    <a href="#why-us">Why Choose Us</a>
+    <a href="#areas">Service Areas</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#faq">FAQ</a>
+    <a href="tel:0400000000" style="color: var(--orange); font-weight: 700;">
+      <i class="fas fa-phone"></i> &nbsp;0400 000 000
+    </a>
+    <a href="#contact" class="btn btn-primary mobile-cta">Get a Free Quote</a>
+  </div>
+
+  <!-- =========================================================
+       HERO
+  ========================================================= -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+
+    <div class="container hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <i class="fas fa-bolt"></i>
+          Licensed Electricians — Ipswich &amp; Brisbane
+        </div>
+
+        <h1 class="hero-title">
+          Reliable Power
+          <span class="highlight">You Can Trust</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Brumby Electrical delivers quality electrical solutions across Ipswich and Brisbane. From switchboard upgrades to full Queenslander renovations — done right, the first time.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary btn-lg">
+            <i class="fas fa-clipboard-list"></i>
+            Get a Free Quote
+          </a>
+          <a href="tel:0400000000" class="btn btn-outline btn-lg">
+            <i class="fas fa-phone"></i>
+            Call Us Now
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="num">10<span>+</span></div>
+            <div class="label">Years Experience</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">500<span>+</span></div>
+            <div class="label">Jobs Completed</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">5<span>★</span></div>
+            <div class="label">Star Reviews</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card-main">
+          <div class="hero-card-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <div class="hero-card-title">Expert Electrical Solutions</div>
+          <div class="hero-card-desc">From simple repairs to complete electrical installs for Queenslander homes — Brumby Electrical handles it all safely and efficiently.</div>
+        </div>
+
+        <div class="hero-card-row">
+          <div class="hero-card-sm">
+            <i class="fas fa-shield-alt"></i>
+            <div class="sm-title">Fully Licensed</div>
+            <div class="sm-sub">QLD Licence #ECXXXXXX</div>
+          </div>
+          <div class="hero-card-sm">
+            <i class="fas fa-clock"></i>
+            <div class="sm-title">Prompt Service</div>
+            <div class="sm-sub">On time, every time</div>
+          </div>
+          <div class="hero-card-sm">
+            <i class="fas fa-home"></i>
+            <div class="sm-title">Queenslander Specialists</div>
+            <div class="sm-sub">Heritage &amp; modern</div>
+          </div>
+          <div class="hero-card-sm">
+            <i class="fas fa-map-marker-alt"></i>
+            <div class="sm-title">Local &amp; Proud</div>
+            <div class="sm-sub">Ipswich based</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TRUST BAR
+  ========================================================= -->
+  <div class="trust-bar">
+    <div class="container">
+      <div class="trust-bar-inner">
+        <div class="trust-item">
+          <i class="fas fa-certificate"></i>
+          <span>Queensland Licensed Electrician</span>
+        </div>
+        <div class="trust-item">
+          <i class="fas fa-shield-alt"></i>
+          <span>Fully Insured</span>
+        </div>
+        <div class="trust-item">
+          <i class="fas fa-star"></i>
+          <span>5-Star Rated</span>
+        </div>
+        <div class="trust-item">
+          <i class="fas fa-handshake"></i>
+          <span>Workmanship Guarantee</span>
+        </div>
+        <div class="trust-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Ipswich &amp; Brisbane</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SERVICES
+  ========================================================= -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label"><i class="fas fa-bolt"></i> What We Do</div>
+        <h2 class="section-title">Our Core Services</h2>
+        <p class="section-subtitle">From everyday electrical work to full Queenslander renovations — we bring the same level of care and expertise to every job.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <!-- Service 1 -->
+        <div class="service-card fade-up">
+          <div class="service-icon"><i class="fas fa-plug"></i></div>
+          <h3>Electrical Services</h3>
+          <p>No job is too big or too small. We handle installations, repairs, upgrades, and maintenance for residential and light commercial properties across Ipswich and Brisbane.</p>
+          <div class="service-features">
+            <div class="service-feature"><i class="fas fa-check-circle"></i> Power point & lighting installations</div>
+            <div class="service-feature"><i class="fas fa-check-circle"></i> Fault finding & repairs</div>
+            <div class="service-feature"><i class="fas fa-check-circle"></i> Safety inspections & compliance</div>
+            <div class="service-feature"><i class="fas fa-check-circle"></i> Solar & battery connections</div>
+          </div>
+          <a href="#contact" class="service-link">Get a quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card fade-up fade-up-delay-1">
+          <div class="service-icon"><i class="fas fa-toggle-on"></i></div>
+          <h3>Switchboard Upgrades</h3>
+          <p>An outdated switchboard is a safety hazard. We upgrade old ceramic fuses to modern safety switches, improving protection for your home and family — and keeping you compliant.</p>
+          <div class="service-features">
+            <div class="service-feature"><i class="fas fa-check-circle"></i> Old fuse box replacements</div>
+            <div class="service-feature"><i class="fas fa-check-circle"></i> RCD & circuit breaker upgrades</div>
+            <div class="service-feature"><i class="fas fa-check-circle"></i> Three-phase upgrades</div>
+            <div class="service-feature"><i class="fas fa-check-circle"></i> Energy metering & monitoring</div>
+          </div>
+          <a href="#contact" class="service-link">Get a quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card fade-up">
+          <div class="service-icon"><i class="fas fa-tools"></i></div>
+          <h3>Queenslander Home Extensions</h3>
+          <p>Extending a Queenslander takes specialist knowledge. We understand the unique wiring and structural requirements of these beloved homes — delivering modern electrical systems with respect for heritage character.</p>
+          <div class="service-features">
+            <div class="service-feature"><i class="fas fa-check-circle"></i> New room & extension wiring</div>
+            <div class="service-feature"><i class="fas fa-check-circle"></i> Under-house electrical work</div>
+            <div class="service-feature"><i class="fas fa-check-circle"></i> Air conditioning circuits</div>
+            <div class="service-feature"><i class="fas fa-check-circle"></i> Council compliance & inspection</div>
+          </div>
+          <a href="#contact" class="service-link">Get a quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card fade-up fade-up-delay-1">
+          <div class="service-icon"><i class="fas fa-house-user"></i></div>
+          <h3>Queenslander Home Renovations</h3>
+          <p>Renovating a Queenslander? We work alongside your builder and trades to deliver clean, safe, and code-compliant electrical throughout your renovation — from kitchen rewires to full-home upgrades.</p>
+          <div class="service-features">
+            <div class="service-feature"><i class="fas fa-check-circle"></i> Full renovation rewires</div>
+            <div class="service-feature"><i class="fas fa-check-circle"></i> Kitchen & bathroom electrical</div>
+            <div class="service-feature"><i class="fas fa-check-circle"></i> Downlight & feature lighting</div>
+            <div class="service-feature"><i class="fas fa-check-circle"></i> Smart home & data cabling</div>
+          </div>
+          <a href="#contact" class="service-link">Get a quote <i class="fas fa-arrow-right"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       WHY CHOOSE US
+  ========================================================= -->
+  <section class="why" id="why-us">
+    <div class="container">
+      <div class="why-inner">
+        <div class="why-visual">
+          <div class="why-img-wrap">
+            <div class="why-horse-icon">
+              <i class="fas fa-horse"></i>
+              <div class="why-horse-overlay">
+                <i class="fas fa-bolt"></i>
+                <span>Wild. Reliable. Queensland.</span>
+              </div>
+            </div>
+            <div class="why-features">
+              <div class="why-feat">
+                <i class="fas fa-certificate"></i>
+                <span>Fully Licensed</span>
+              </div>
+              <div class="why-feat">
+                <i class="fas fa-shield-alt"></i>
+                <span>Fully Insured</span>
+              </div>
+              <div class="why-feat">
+                <i class="fas fa-star"></i>
+                <span>5-Star Rated</span>
+              </div>
+              <div class="why-feat">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Local & Proud</span>
+              </div>
+            </div>
+          </div>
+          <div class="why-badge-float">
+            <span class="big-num">100%</span>
+            <span class="big-label">Satisfaction<br>Guaranteed</span>
+          </div>
+        </div>
+
+        <div class="why-content">
+          <div class="section-label"><i class="fas fa-award"></i> Why Brumby</div>
+          <h2 class="section-title">The Brumby Way — Tough, Reliable, Queensland</h2>
+          <p class="section-subtitle">Like the wild brumby, we're built tough and bred for Queensland conditions. We don't cut corners, we don't disappear after the job, and we always stand behind our work.</p>
+
+          <div class="why-list">
+            <div class="why-item fade-up">
+              <div class="why-item-icon"><i class="fas fa-user-check"></i></div>
+              <div class="why-item-text">
+                <h4>Licensed &amp; Insured — Every Time</h4>
+                <p>Every job is completed by a fully licensed Queensland electrician with full public liability and workers' compensation insurance. No unlicensed subbies, no shortcuts.</p>
+              </div>
+            </div>
+            <div class="why-item fade-up fade-up-delay-1">
+              <div class="why-item-icon"><i class="fas fa-home"></i></div>
+              <div class="why-item-text">
+                <h4>Queenslander Specialists</h4>
+                <p>We know Queenslanders inside out — from the sub-floor wiring to the wrap-around verandah. Our team has the experience to handle the unique challenges these homes present.</p>
+              </div>
+            </div>
+            <div class="why-item fade-up fade-up-delay-2">
+              <div class="why-item-icon"><i class="fas fa-comments"></i></div>
+              <div class="why-item-text">
+                <h4>Plain-Speaking &amp; Transparent</h4>
+                <p>No jargon, no surprises. We explain exactly what needs to be done and why, provide upfront pricing, and keep you in the loop throughout the job.</p>
+              </div>
+            </div>
+            <div class="why-item fade-up fade-up-delay-3">
+              <div class="why-item-icon"><i class="fas fa-tools"></i></div>
+              <div class="why-item-text">
+                <h4>Quality Workmanship Guaranteed</h4>
+                <p>We use quality materials and back all our work with a workmanship guarantee. If something isn't right, we'll come back and fix it — no questions asked.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SERVICE AREAS
+  ========================================================= -->
+  <section class="areas" id="areas">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-label"><i class="fas fa-map-marker-alt"></i> Service Areas</div>
+        <h2 class="section-title">We Come to You</h2>
+        <p class="section-subtitle">Based in Ipswich, we service the wider Ipswich region and Greater Brisbane. If you're not sure if we cover your area, just give us a call.</p>
+      </div>
+
+      <div class="areas-grid">
+        <div class="area-card featured fade-up">
+          <div class="area-card-header">
+            <div class="area-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <span class="area-badge">Home Base</span>
+          </div>
+          <h3>Ipswich &amp; Surrounds</h3>
+          <p>Our home turf. We know Ipswich's streets, suburbs, and the character homes that line them. Fast response times and deep local knowledge.</p>
+          <div class="area-suburbs">
+            <span class="suburb-tag">Ipswich CBD</span>
+            <span class="suburb-tag">Booval</span>
+            <span class="suburb-tag">Brassall</span>
+            <span class="suburb-tag">Redbank Plains</span>
+            <span class="suburb-tag">Springfield</span>
+            <span class="suburb-tag">Goodna</span>
+            <span class="suburb-tag">Rosewood</span>
+            <span class="suburb-tag">Gatton</span>
+            <span class="suburb-tag">Ripley</span>
+            <span class="suburb-tag">+ more</span>
+          </div>
+        </div>
+
+        <div class="area-card fade-up fade-up-delay-1">
+          <div class="area-card-header">
+            <div class="area-icon"><i class="fas fa-city"></i></div>
+          </div>
+          <h3>Greater Brisbane</h3>
+          <p>We regularly service Brisbane's western suburbs and the inner city. Particularly experienced with Brisbane's heritage Queenslander precincts.</p>
+          <div class="area-suburbs">
+            <span class="suburb-tag">Oxley</span>
+            <span class="suburb-tag">Inala</span>
+            <span class="suburb-tag">Darra</span>
+            <span class="suburb-tag">Wacol</span>
+            <span class="suburb-tag">Richlands</span>
+            <span class="suburb-tag">Forest Lake</span>
+            <span class="suburb-tag">Sinnamon Park</span>
+            <span class="suburb-tag">Corinda</span>
+            <span class="suburb-tag">Graceville</span>
+            <span class="suburb-tag">+ more</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TESTIMONIALS
+  ========================================================= -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header centered">
+        <div class="section-label"><i class="fas fa-star"></i> Reviews</div>
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-subtitle">Don't take our word for it — here's what homeowners across Ipswich and Brisbane think of Brumby Electrical.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-up">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">"Fantastic service from start to finish. We had our old fuse box replaced with a modern switchboard and the guys were professional, tidy and got the job done quickly. Highly recommend for anyone in Ipswich!"</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SL</div>
+            <div>
+              <div class="author-name">Sarah L.</div>
+              <div class="author-location">Ipswich, QLD</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-up fade-up-delay-1">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">"We were renovating our 1930s Queenslander and needed someone who understood the challenges of working with old homes. Brumby Electrical nailed it — knowledgeable, reliable, and great value."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MR</div>
+            <div>
+              <div class="author-name">Mark &amp; Rach T.</div>
+              <div class="author-location">Graceville, Brisbane</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-up fade-up-delay-2">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="testimonial-text">"Called Brumby for a fault that two other sparks couldn't find. They tracked it down within an hour and had it fixed the same day. Honest, efficient and no call-out fee surprises. Will definitely use again."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">DJ</div>
+            <div>
+              <div class="author-name">David J.</div>
+              <div class="author-location">Brassall, Ipswich</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FAQ
+  ========================================================= -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="faq-inner">
+        <div>
+          <div class="section-label"><i class="fas fa-question-circle"></i> FAQ</div>
+          <h2 class="section-title">Common Questions</h2>
+          <p class="section-subtitle">Have a question not listed here? Give us a call or send us a message — we're always happy to help.</p>
+          <br/>
+          <a href="tel:0400000000" class="btn btn-dark" style="margin-top: 16px;">
+            <i class="fas fa-phone"></i> Call Us
+          </a>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question">
+              Are you a licensed electrician in Queensland?
+              <i class="fas fa-plus"></i>
+            </button>
+            <div class="faq-answer">Yes. All work is performed by a fully licensed Queensland electrical contractor. Our licence number is displayed on all quotes and invoices. We carry full public liability insurance and are compliant with all Queensland electrical safety regulations.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Do you specialise in Queenslander homes?
+              <i class="fas fa-plus"></i>
+            </button>
+            <div class="faq-answer">Absolutely. Queenslanders have unique electrical challenges — older wiring, sub-floor access, heritage considerations, and working around timber frames. We have extensive experience with these homes across Ipswich and Brisbane and approach each one with the care it deserves.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Do you provide free quotes?
+              <i class="fas fa-plus"></i>
+            </button>
+            <div class="faq-answer">Yes, we provide free no-obligation quotes for all residential work. For larger projects we'll visit the site to give you an accurate assessment. For smaller or straightforward jobs we can often quote over the phone or by photo.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              How much does a switchboard upgrade cost?
+              <i class="fas fa-plus"></i>
+            </button>
+            <div class="faq-answer">Switchboard upgrade costs vary depending on the size of your home, the existing setup, and the scope of work required. As a guide, a standard single-phase upgrade for a 3-bedroom home typically ranges from $1,200–$2,500 including a safety switch. We'll provide a firm quote before any work begins.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              What areas do you service?
+              <i class="fas fa-plus"></i>
+            </button>
+            <div class="faq-answer">We're based in Ipswich and service the entire Ipswich region as well as Greater Brisbane including the western suburbs. If you're unsure whether we cover your suburb, just give us a call — we're usually able to help.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Do you provide a warranty on your work?
+              <i class="fas fa-plus"></i>
+            </button>
+            <div class="faq-answer">Yes. All our workmanship is backed by a guarantee. If something we've installed or repaired develops a fault due to our work within the warranty period, we'll return and fix it at no charge. We also pass on any manufacturer warranties for parts and fittings installed.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       CTA BANNER
+  ========================================================= -->
+  <section class="cta-banner" id="contact">
+    <div class="container">
+      <h2>Ready to Get Started?</h2>
+      <p>Get a free, no-obligation quote from Ipswich's trusted local electricians. We respond quickly and show up on time.</p>
+      <div class="cta-actions">
+        <a href="tel:0400000000" class="btn btn-white btn-lg">
+          <i class="fas fa-phone"></i>
+          Call 0400 000 000
+        </a>
+        <a href="mailto:hello@brumbyelectrical.com.au" class="btn btn-ghost-white btn-lg">
+          <i class="fas fa-envelope"></i>
+          Email Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z" stroke="white" stroke-width="2" stroke-linejoin="round" fill="rgba(255,255,255,0.15)"/>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="brand-name">Brumby Electrical</span>
+              <span class="brand-sub">Licensed &amp; Insured</span>
+            </div>
+          </a>
+          <p>Quality electrical services across Ipswich and Brisbane. Licensed, insured, and proud to be local.</p>
+          <div class="footer-socials">
+            <a href="https://www.facebook.com/p/Brumby-Electrical-100063050301251/" class="social-btn" target="_blank" rel="noopener" aria-label="Facebook">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Electrical Services</a></li>
+            <li><a href="#services">Switchboard Upgrades</a></li>
+            <li><a href="#services">Queenslander Extensions</a></li>
+            <li><a href="#services">Queenslander Renovations</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#why-us">Why Choose Us</a></li>
+            <li><a href="#areas">Service Areas</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-items">
+            <div class="footer-contact-item">
+              <i class="fas fa-phone"></i>
+              <span><a href="tel:0400000000" style="color:inherit;">0400 000 000</a></span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fas fa-envelope"></i>
+              <span><a href="mailto:hello@brumbyelectrical.com.au" style="color:inherit;">hello@brumbyelectrical.com.au</a></span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Ipswich, QLD, Australia</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="fas fa-globe"></i>
+              <span>brumbyelectrical.com.au</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Brumby Electrical. All rights reserved. &nbsp;|&nbsp; <a href="#">Privacy Policy</a></p>
+        <div class="footer-license">QLD Electrical Contractor Licence: ECXXXXXX</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT
+  ========================================================= -->
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling;
+        const isOpen = btn.classList.contains('open');
+        // Close all
+        document.querySelectorAll('.faq-question').forEach(b => {
+          b.classList.remove('open');
+          b.nextElementSibling.classList.remove('open');
+        });
+        // Open clicked if it was closed
+        if (!isOpen) {
+          btn.classList.add('open');
+          answer.classList.add('open');
+        }
+      });
+    });
+
+    // Scroll animations
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
